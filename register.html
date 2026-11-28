@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register &amp; Contact | University of Kabianga Christian Union</title>
+  <meta name="description" content="Join the UOKCU family — register as a member, choose your ministry, leave a comment, or get in touch with our leadership team." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/cu-logo.jpg" type="image/jpeg" />
+  <style>
+    /* Extra page-specific styles */
+    .reg-steps {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .reg-step {
+      flex: 1;
+      min-width: 180px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+    .reg-step::after {
+      content: '→';
+      position: absolute;
+      right: -1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--green);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    .reg-step:last-child::after { display: none; }
+    .reg-step-num {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin: 0 auto 0.75rem;
+      font-size: 1rem;
+    }
+    .reg-step h5 { color: var(--purple-dark); margin-bottom: 0.4rem; font-size: 0.9rem; }
+    .reg-step p  { color: var(--grey); font-size: 0.78rem; }
+
+    .comment-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--green);
+    }
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .comment-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+    }
+    .comment-author { font-weight: 600; color: var(--purple-dark); font-size: 0.9rem; }
+    .comment-role   { font-size: 0.75rem; color: var(--grey); }
+    .comment-date   { margin-left: auto; font-size: 0.75rem; color: var(--grey); }
+    .comment-text   { color: var(--text-dark); font-size: 0.9rem; line-height: 1.7; }
+
+    .tab-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid var(--grey-light);
+      padding-bottom: 0;
+    }
+    .tab-btn {
+      padding: 0.85rem 1.8rem;
+      background: none;
+      border: none;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      color: var(--grey);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition);
+    }
+    .tab-btn.active {
+      color: var(--green-dark);
+      border-bottom-color: var(--green);
+    }
+    .tab-btn:hover { color: var(--green-dark); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .prayer-request-card {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-mid));
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      color: var(--white);
+    }
+    .prayer-request-card h3 { color: var(--green); margin-bottom: 1rem; }
+    .prayer-request-card p  { color: rgba(255,255,255,0.75); font-size:0.9rem; margin-bottom:1.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-cross"></div>
+    <p class="preloader-text">UOKCU Loading…</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-brand">
+      <img src="images/cu-logo.jpg" alt="UOKCU Logo" class="nav-logo" />
+      <div class="nav-brand-text">
+        <div class="nav-brand-title">UOKCU</div>
+        <div class="nav-brand-sub">University of Kabianga</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ministries.html">Ministries</a></li>
+      <li><a href="schedule.html">Schedule</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="register.html" class="nav-cta active">Join Us</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="page-banner-bg" style="background-image:url('images/campus4.jpg')"></div>
+  <div class="page-banner-content">
+    <h1>Join <span>UOKCU</span></h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Register &amp; Contact</span>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER & CONTACT PAGE -->
+<section class="registration-page">
+  <div class="section-inner">
+
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Your Journey Starts Here</div>
+      <h2 class="section-title">Register, Connect &amp; Get Involved</h2>
+      <div class="section-divider">
+        <div class="section-divider-line"></div>
+        <span class="section-divider-cross">✟</span>
+        <div class="section-divider-line right"></div>
+      </div>
+      <p class="section-desc">Whether you're new to UOKCU or looking to get more involved, this is your starting point. Register, choose a ministry, leave a comment, or send us a message.</p>
+    </div>
+
+    <!-- Steps -->
+    <div class="reg-steps fade-in">
+      <div class="reg-step">
+        <div class="reg-step-num">1</div>
+        <h5>Fill the Form</h5>
+        <p>Complete the registration form with your details.</p>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">2</div>
+        <h5>Choose Ministry</h5>
+        <p>Tell us which ministry interests you most.</p>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">3</div>
+        <h5>Get Connected</h5>
+        <p>Our team reaches out within 48 hours to welcome you.</p>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">4</div>
+        <h5>Attend &amp; Grow</h5>
+        <p>Join your first meeting and become part of the family.</p>
+      </div>
+    </div>
+
+    <!-- Tabs: Registration | Comments | Contact | Prayer Requests -->
+    <div class="tab-buttons fade-in">
+      <button class="tab-btn active" onclick="switchTab('registration',this)">🙋 Member Registration</button>
+      <button class="tab-btn" onclick="switchTab('comments',this)">💬 Comments &amp; Testimonies</button>
+      <button class="tab-btn" onclick="switchTab('contact',this)">📧 Contact Us</button>
+      <button class="tab-btn" onclick="switchTab('prayer',this)">🙏 Prayer Requests</button>
+    </div>
+
+    <!-- ===== REGISTRATION TAB ===== -->
+    <div class="tab-panel active" id="tab-registration">
+      <div class="registration-wrapper">
+        <div class="reg-info">
+          <div class="reg-info-card">
+            <h3>✦ Why Join UOKCU?</h3>
+            <ul>
+              <li>Encounter God in a vibrant campus fellowship</li>
+              <li>Grow through structured discipleship programmes</li>
+              <li>Use your gifts in 12+ active ministries</li>
+              <li>Build lifelong friendships and community</li>
+              <li>Be trained for missions and Christian leadership</li>
+              <li>Receive prayer support and pastoral care</li>
+              <li>Participate in exciting events and conventions</li>
+              <li>Be part of a movement that impacts Kenya</li>
+            </ul>
+          </div>
+          <div class="reg-info-card" style="margin-top:0;">
+            <h3>📍 Find Us</h3>
+            <ul>
+              <li>University of Kabianga, Kericho County</li>
+              <li>CU Fellowship Hall — Main Campus</li>
+              <li>Fridays 6:45 PM — Main Service</li>
+              <li>Sundays 7:45 AM — Sunday Service</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="reg-form-card">
+          <h2>Member Registration Form</h2>
+          <p class="sub">Fill in your details below to officially join the UOKCU family. All fields marked <span style="color:var(--green-light)">*</span> are required.</p>
+
+          <form id="registrationForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="e.g. John" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="e.g. Kamau" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email Address <span class="req">*</span></label>
+                <input type="email" class="form-control" placeholder="yourname@kabianga.ac.ke" required />
+              </div>
+              <div class="form-group">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" class="form-control" placeholder="+254 7XX XXX XXX" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Student/Reg Number <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="e.g. UOK/BCOM/0001/22" required />
+              </div>
+              <div class="form-group">
+                <label>Year of Study <span class="req">*</span></label>
+                <select class="form-control" required>
+                  <option value="">— Select Year —</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                  <option>5th Year</option>
+                  <option>Postgraduate</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Faculty / School <span class="req">*</span></label>
+                <select class="form-control" required>
+                  <option value="">— Select Faculty —</option>
+                  <option>School of Business</option>
+                  <option>School of Education</option>
+                  <option>School of Science &amp; Technology</option>
+                  <option>School of Agriculture</option>
+                  <option>School of Nursing &amp; Health Sciences</option>
+                  <option>School of Social Sciences</option>
+                  <option>School of Law</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select class="form-control">
+                  <option value="">— Select —</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Preferred Ministry / Department <span class="req">*</span></label>
+              <select class="form-control" required>
+                <option value="">— Choose a Ministry —</option>
+                <option>Praise &amp; Worship</option>
+                <option>Choir (UOKCU Voices)</option>
+                <option>Media, Photography &amp; Publicity</option>
+                <option>Missions &amp; Outreach</option>
+                <option>High School Ministry</option>
+                <option>Prayer Ministry</option>
+                <option>Discipleship Ministry</option>
+                <option>Instruments Ministry</option>
+                <option>Bible Study &amp; Literature</option>
+                <option>Ushering &amp; Hospitality</option>
+                <option>Drama &amp; Creative Arts</option>
+                <option>Welfare &amp; Counselling</option>
+                <option>Not sure yet — help me find my fit</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>What instrument(s) can you play? <span style="color:var(--grey);font-weight:400;">(if any)</span></label>
+              <div class="checkbox-group">
+                <label class="checkbox-label"><input type="checkbox" /> Guitar</label>
+                <label class="checkbox-label"><input type="checkbox" /> Keyboard / Piano</label>
+                <label class="checkbox-label"><input type="checkbox" /> Drums</label>
+                <label class="checkbox-label"><input type="checkbox" /> Bass Guitar</label>
+                <label class="checkbox-label"><input type="checkbox" /> Vocals</label>
+                <label class="checkbox-label"><input type="checkbox" /> Violin</label>
+                <label class="checkbox-label"><input type="checkbox" /> None — I want to learn</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>How did you hear about UOKCU?</label>
+              <select class="form-control">
+                <option value="">— Select —</option>
+                <option>Friend / Classmate</option>
+                <option>Social Media (Facebook / Instagram)</option>
+                <option>WhatsApp Group</option>
+                <option>Attended a Service</option>
+                <option>University Notice Board</option>
+                <option>High School CU</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Brief Testimony or Personal Introduction <span style="color:var(--grey);font-weight:400;">(optional)</span></label>
+              <textarea class="form-control" placeholder="Share a little about yourself, your faith journey, or what you hope to find in UOKCU…"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label" style="font-size:0.85rem;">
+                <input type="checkbox" required />
+                &nbsp;I agree to the UOKCU Code of Conduct and affirm my desire to be a part of this fellowship. <span class="req">*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="form-submit">✟ Complete Registration</button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">🎉</div>
+            <h3>Welcome to the UOKCU Family!</h3>
+            <p>Your registration has been received. Our team will reach out to you within 48 hours with your welcome kit and ministry connection details.</p>
+            <br/>
+            <p style="color:var(--green-dark);font-style:italic;">"For we are labourers together with God." — 1 Corinthians 3:9</p>
+            <br/>
+            <a href="index.html" class="btn-primary" style="margin-top:1.5rem;">Return to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COMMENTS TAB ===== -->
+    <div class="tab-panel" id="tab-comments">
+      <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;" class="comments-layout">
+        <!-- Existing Comments -->
+        <div>
+          <h3 style="color:var(--purple-dark);margin-bottom:1.5rem;">Recent Comments &amp; Testimonies</h3>
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div class="comment-avatar">P</div>
+              <div>
+                <div class="comment-author">Peter O.</div>
+                <div class="comment-role">Media Ministry · 3rd Year</div>
+              </div>
+              <span class="comment-date">Nov 2026</span>
+            </div>
+            <p class="comment-text">"The Monday Media Training has completely transformed how I approach photography. I joined knowing nothing about cameras and now I shoot for all our services. UOKCU Media Ministry is a world-class training ground!"</p>
+          </div>
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div class="comment-avatar">R</div>
+              <div>
+                <div class="comment-author">Ruth N.</div>
+                <div class="comment-role">Choir &amp; Worship · 2nd Year</div>
+              </div>
+              <span class="comment-date">Oct 2026</span>
+            </div>
+            <p class="comment-text">"Saturday Choir Practice is my favourite time of the week. The UOKCU Voices choir has such a powerful anointing. Every time we minister, people are visibly moved. I'm so grateful God led me here."</p>
+          </div>
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div class="comment-avatar">S</div>
+              <div>
+                <div class="comment-author">Samuel L.</div>
+                <div class="comment-role">Missions Ministry · 4th Year</div>
+              </div>
+              <span class="comment-date">Oct 2026</span>
+            </div>
+            <p class="comment-text">"Our last high school outreach in Kericho was phenomenal. Over 80 students gave their lives to Christ. UOKCU Missions is not just an event — it's a movement. I'm proud to be part of this team."</p>
+          </div>
+          <div class="comment-card">
+            <div class="comment-meta">
+              <div class="comment-avatar">F</div>
+              <div>
+                <div class="comment-author">Faith M.</div>
+                <div class="comment-role">Discipleship Ministry · 1st Year</div>
+              </div>
+              <span class="comment-date">Sep 2026</span>
+            </div>
+            <p class="comment-text">"I joined campus feeling lost and empty. The first Friday Service I attended changed everything. The word pierced my heart and I gave my life to Christ. UOKCU saved my campus life."</p>
+          </div>
+        </div>
+
+        <!-- Comment Form -->
+        <div>
+          <div class="contact-form-card">
+            <h2>Leave a Comment or Testimony</h2>
+            <p class="sub">Share what God has done through UOKCU in your life. Your testimony will encourage others and glorify God.</p>
+            <form id="commentForm" onsubmit="submitComment(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Your Name <span class="req">*</span></label>
+                  <input type="text" class="form-control" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label>Ministry / Year</label>
+                  <input type="text" class="form-control" placeholder="e.g. Worship · 2nd Year" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Comment Type</label>
+                <select class="form-control">
+                  <option>Personal Testimony</option>
+                  <option>Ministry Feedback</option>
+                  <option>Prayer Answered</option>
+                  <option>General Comment</option>
+                  <option>Suggestion</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Your Comment or Testimony <span class="req">*</span></label>
+                <textarea class="form-control" rows="6" placeholder="Share what God has done, your experience with UOKCU, or any feedback for the team…" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" checked />
+                  &nbsp;I consent to this comment being displayed publicly on the UOKCU website.
+                </label>
+              </div>
+              <button type="submit" class="form-submit">💬 Submit Comment</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT TAB ===== -->
+    <div class="tab-panel" id="tab-contact">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-info-block">
+            <h3>Get in Touch</h3>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <h5>Physical Address</h5>
+                <p>University of Kabianga Christian Union<br/>Main Campus, Kericho County, Kenya</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <h5>Email Address</h5>
+                <p>cu@kabianga.ac.ke<br/>media.UOKCU@gmail.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <h5>Phone / WhatsApp</h5>
+                <p>+254 7XX XXX XXX (CU Chairman)<br/>+254 7XX XXX XXX (Secretary)</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div class="contact-item-text">
+                <h5>Office Hours</h5>
+                <p>Monday – Friday: 8:00 AM – 5:00 PM<br/>We respond within 24–48 hours.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-info-block">
+            <h3>Follow Us Online</h3>
+            <div class="social-links-grid">
+              <div class="social-link-btn"><span class="icon">f</span> Facebook</div>
+              <div class="social-link-btn"><span class="icon">▲</span> Instagram</div>
+              <div class="social-link-btn"><span class="icon">W</span> WhatsApp</div>
+              <div class="social-link-btn"><span class="icon">▶</span> YouTube</div>
+              <div class="social-link-btn"><span class="icon">✕</span> Twitter / X</div>
+              <div class="social-link-btn"><span class="icon">T</span> TikTok</div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div style="background:var(--grad-primary);border-radius:var(--radius);height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+            <div style="font-size:2rem;">📍</div>
+            <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;text-align:center;">University of Kabianga<br/>Kericho County, Kenya</p>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+          <h2>Send Us a Message</h2>
+          <p class="sub">Have a question, suggestion, or just want to say hello? Our team reads every message and will get back to you as soon as possible.</p>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address <span class="req">*</span></label>
+                <input type="email" class="form-control" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" class="form-control" placeholder="+254 7XX XXX XXX" />
+            </div>
+            <div class="form-group">
+              <label>Subject / Department <span class="req">*</span></label>
+              <select class="form-control" required>
+                <option value="">— What is this about? —</option>
+                <option>General Enquiry</option>
+                <option>Ministry Enquiry</option>
+                <option>Event Information</option>
+                <option>Membership Registration</option>
+                <option>Prayer Request</option>
+                <option>Partnership / Sponsorship</option>
+                <option>Media Enquiry</option>
+                <option>Pastoral Care</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message <span class="req">*</span></label>
+              <textarea class="form-control" rows="7" placeholder="Type your message here… We'll respond within 24–48 hours." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">📧 Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRAYER REQUESTS TAB ===== -->
+    <div class="tab-panel" id="tab-prayer">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
+        <div>
+          <div class="prayer-request-card">
+            <h3>🙏 Submit a Prayer Request</h3>
+            <p>The UOKCU Prayer Ministry intercedes for every prayer request submitted here. You are not alone — your brothers and sisters in Christ are standing with you in prayer.</p>
+            <form onsubmit="submitPrayer(event)">
+              <div class="form-group">
+                <label style="color:rgba(255,255,255,0.7);">Your Name <span class="req">*</span></label>
+                <input type="text" class="form-control" placeholder="Your name (or 'Anonymous')" required />
+              </div>
+              <div class="form-group">
+                <label style="color:rgba(255,255,255,0.7);">Prayer Category</label>
+                <select class="form-control">
+                  <option>Healing &amp; Health</option>
+                  <option>Academics &amp; Exams</option>
+                  <option>Family &amp; Relationships</option>
+                  <option>Spiritual Growth</option>
+                  <option>Financial Needs</option>
+                  <option>Salvation of a Loved One</option>
+                  <option>Career &amp; Future</option>
+                  <option>Emotional &amp; Mental Wellbeing</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label style="color:rgba(255,255,255,0.7);">Your Prayer Request <span class="req">*</span></label>
+                <textarea class="form-control" rows="5" placeholder="Share your prayer request here. All requests are treated with confidentiality and love." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label" style="color:rgba(255,255,255,0.7);">
+                  <input type="checkbox" />
+                  &nbsp;Keep my request private (not shared publicly)
+                </label>
+              </div>
+              <button type="submit" class="form-submit" style="background:var(--grad-accent);color:var(--purple-dark);">🙏 Submit Prayer Request</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="color:var(--purple-dark);margin-bottom:1.5rem;">Current Prayer Focus</h3>
+          <div style="background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem;margin-bottom:1.5rem;">
+            <h4 style="color:var(--green-dark);margin-bottom:1rem;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;">This Month's Prayer Agenda</h4>
+            <ul>
+              <li style="padding:0.6rem 0;border-bottom:1px solid var(--grey-light);color:var(--text-dark);font-size:0.9rem;display:flex;gap:0.75rem;"><span style="color:var(--green-light)">✦</span> Year-end exams — wisdom and peace for all students</li>
+              <li style="padding:0.6rem 0;border-bottom:1px solid var(--grey-light);color:var(--text-dark);font-size:0.9rem;display:flex;gap:0.75rem;"><span style="color:var(--green-light)">✦</span> Upcoming CU Convention — powerful impact</li>
+              <li style="padding:0.6rem 0;border-bottom:1px solid var(--grey-light);color:var(--text-dark);font-size:0.9rem;display:flex;gap:0.75rem;"><span style="color:var(--green-light)">✦</span> High School Ministry outreach in December</li>
+              <li style="padding:0.6rem 0;border-bottom:1px solid var(--grey-light);color:var(--text-dark);font-size:0.9rem;display:flex;gap:0.75rem;"><span style="color:var(--green-light)">✦</span> New leadership elections — wisdom for the process</li>
+              <li style="padding:0.6rem 0;color:var(--text-dark);font-size:0.9rem;display:flex;gap:0.75rem;"><span style="color:var(--green-light)">✦</span> Members facing personal challenges — comfort and breakthrough</li>
+            </ul>
+          </div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:2rem;border:1px solid var(--grey-light);">
+            <h4 style="color:var(--purple-dark);margin-bottom:1rem;">💛 Prayer Partners</h4>
+            <p style="color:var(--grey);font-size:0.88rem;line-height:1.8;">UOKCU partners with the Fellowship of Christian Unions (FOCUS Kenya) and local churches in Kericho County for joint prayer initiatives, missions, and spiritual enrichment programmes.</p>
+            <br/>
+            <p style="font-style:italic;color:var(--green-dark);font-size:0.88rem;">"The prayer of a righteous person is powerful and effective." — James 5:16</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-wrap">
+        <img src="images/cu-logo.jpg" alt="UOKCU Logo" class="footer-logo" />
+        <div class="footer-brand-name">University of Kabianga<br/>Christian Union<span>Est. by Faith · Grown in Grace</span></div>
+      </div>
+      <p class="footer-desc">UOKCU — a home for every student, a family for every believer, a movement for every generation.</p>
+      <div class="footer-verse">"Behold, how good and how pleasant it is for brethren to dwell together in unity!" — Psalm 133:1</div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About UOKCU</a></li>
+        <li><a href="ministries.html">Ministries</a></li>
+        <li><a href="schedule.html">Weekly Schedule</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="register.html">Join Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ministries</h4>
+      <ul>
+        <li><a href="ministries.html">Praise &amp; Worship</a></li>
+        <li><a href="ministries.html">Choir</a></li>
+        <li><a href="ministries.html">Media &amp; Publicity</a></li>
+        <li><a href="ministries.html">Missions &amp; Outreach</a></li>
+        <li><a href="ministries.html">High School Ministry</a></li>
+        <li><a href="ministries.html">Prayer Ministry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-newsletter">
+      <h4>Stay Connected</h4>
+      <p>Subscribe for weekly devotionals and event updates.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" class="newsletter-input" placeholder="Your email address" />
+        <button class="newsletter-btn" type="submit">→</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <span>University of Kabianga Christian Union</span>. All Rights Reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="register.html">Join UOKCU</a>
+    </div>
+  </div>
+</footer>
+
+<button id="scrollTop" aria-label="Scroll to top">↑</button>
+<script src="js/main.js"></script>
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function submitComment(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✔ Comment Submitted! Thank you.';
+      btn.style.background = 'linear-gradient(135deg,#2ecc71,#27ae60)';
+      e.target.reset();
+    }, 1200);
+  }
+
+  function submitPrayer(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Submitting…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '🙏 Prayer Request Received — We Are Praying!';
+      btn.style.background = 'linear-gradient(135deg,#2ecc71,#27ae60)';
+      e.target.reset();
+    }, 1200);
+  }
+</script>
+</body>
+</html>
